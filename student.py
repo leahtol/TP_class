@@ -16,13 +16,51 @@ class Student:
             self.matiere[self.topic].append(self.grade)
         else:
             self.matiere[self.topic]=[self.grade] 
+    def followed_topics(self):
+        return(list(self.matiere.keys()))
+    def compute_average(self, course: str) -> float:
+        if course not in self.matiere or len(self.matiere[course]) == 0:
+            raise ValueError(f"No grades recorded for course: {course}")
+        return sum(self.matiere[course]) / len(self.matiere[course])
+    
+    def report(self):
+        """ génère un rapport formaté des moyennes par matière """
+        report_lines = []
+        header = f"Report for student {self.first_name} {self.last_name}"
+        report_lines.append(header)
+        report_lines.append("+===============+===============+")
+        report_lines.append("|     Topic     |    Average    |")
+        report_lines.append("+===============+===============+")
+        
+        for topic in self.followed_topics():
+            average = self.compute_average(topic)
+            report_lines.append(f"|  {topic:<13}|    {average:>6.2f}     |") # Format topic left-aligned in 13 spaces, average right-aligned in 6 spaces with 2 decimals
+            report_lines.append("+---------------+---------------+")
+        
+        return "\n".join(report_lines)
 
 try:
-    student = Student("Achille", "Talon")
-    student.add_grade("History", 10.)
-    student.add_grade("History", 12.)
+    reference_lines = ['Report for student Albert Einstein',
+                       '+===============+===============+',
+                       '|     Topic     |    Average    |',
+                       '+===============+===============+',
+                       '|  Mathematics  |     12.80     |',
+                       '+---------------+---------------+',
+                       '|  Scubadiving  |     12.50     |',
+                       '+---------------+---------------+']
+
+    student = Student("Albert", "Einstein")
+    student.add_grade("Mathematics", 12.80)
+    student.add_grade("Scubadiving", 12.50)
+    report = student.report()
+    report_lines = report.strip().split('\n')
+    for i, (lineref, linestudent) in enumerate(zip(reference_lines, report_lines), start=1):
+        assert lineref == linestudent, f"Ligne {i} : attendu = {lineref}// obtenu = {linestudent}"
+except AssertionError as e:
+    print("Les deux chaines sont différentes")
+    print(e)
 except Exception as e:
-    print('OOPS - There is an issue in your add_grade method.')
+    print("OOPS - Something's wrong")
     print(f"Error message : {e}")
 else:
-    print(student,'Congrats ! Your implementation works !')
+    print('Congrats ! Your implementation works !')
