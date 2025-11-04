@@ -27,21 +27,26 @@ class Class:
                 student= Student(first_name, last_name)
                 self.add_student(student)
 
-    #def load_grades_from_file(self, filename: str):
+    def load_grades_from_file(self, filename: str):
+        with open(filename, 'r') as file:
+            for line in file:
+                first_name, last_name,matiere,liste_note= line.strip().split(',')
+                
+                
 
 
 
 
     
-if __name__=="__main__":
-    
-    try:
-        classe = Class("P1920")
-        classe.load_students_from_file('documents/classe.csv')
-        if len(classe) != 38:
-            raise Exception('OOPS - There is an issue in your load_from_file method')
-    except Exception as e:
-        print("OOPS - Something's wrong")
-        print(f"Error message : {e}")
-    else:
-        print('Congrats ! Your implementation works ! ')
+try:
+    classe = Class("P1920")
+    classe.load_students_from_file('documents/classe.csv')
+    classe.load_grades_from_file('documents/grades.csv')
+    assert classe.get_student("Albert", "Einstein").compute_average("Physics") == 13.25
+    assert classe.get_student("Richard", "Feynman").compute_average("Physics") == 12.
+    assert classe.get_student("Pierre", "Curie").compute_average("Scubadiving") == 9.5
+except Exception as e:
+    print("OOPS - Something's wrong")
+    print(f"Error message : {e}")
+else:
+    print('Congrats ! Your implementation works ! ')
